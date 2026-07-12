@@ -1,0 +1,52 @@
+name: 버그 제보
+description: 재현 가능한 오류를 기록합니다.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 문제 설명
+      description: 어떤 문제가 발생했는지 간단히 적어주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      description: 오류를 다시 확인할 수 있는 순서입니다.
+      placeholder: |
+        1. 로그인 페이지로 이동
+        2. 아이디와 비밀번호 입력
+        3. 로그인 버튼 클릭
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 결과
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 실행 환경
+      description: 운영체제, 브라우저와 버전 등을 적어주세요.
+      placeholder: Windows 11, Chrome 126
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 추가 내용
+      description: 로그나 화면 캡처 등 참고할 내용이 있다면 첨부해주세요.

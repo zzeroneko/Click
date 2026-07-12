@@ -1,0 +1,10 @@
+package com.example.final_project.repository;
+
+import com.example.final_project.entity.QnA;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface QnaRepository extends JpaRepository<QnA, Long> {
+  List<QnA> findByAnsweredFalse();
+}

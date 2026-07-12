@@ -1,0 +1,156 @@
+.orderContainer {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #eee;
+}
+.orderTitle {
+  margin-bottom: 32px;
+  font-weight: 700;
+  font-size: 28px;
+}
+.section {
+  margin-bottom: 32px;
+}
+.sectionTitle {
+  font-size: 20px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.orderTable {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+}
+.orderTable th, .orderTable td {
+  padding: 8px;
+  border: 1px solid #eee;
+  text-align: center;
+}
+.qtyInput {
+  width: 50px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px;
+  text-align: center;
+}
+.totalBox {
+  text-align: right;
+  font-weight: 600;
+  font-size: 18px;
+}
+.total {
+  color: #1976d2;
+}
+.input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+.orderButton {
+  width: 100%;
+  padding: 16px;
+  font-size: 20px;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.orderButton:hover {
+  background: #1251a3;
+}
+.orderButton:disabled {
+  background: #9aa4ad;
+  cursor: not-allowed;
+}
+.statusMessage {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fff4f4;
+  color: #9c1c1c;
+}
+.flexGap8 {
+  display: flex;
+  gap: 8px;
+}
+.flexColumnGap8 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.width80 {
+  width: 80px;
+}
+.width120 {
+  width: 120px;
+}
+.width100 {
+  width: 100%;
+}
+.cursorNotAllowed {
+  cursor: not-allowed;
+  background: #f9f9f9;
+}
+.cursorPointer {
+  cursor: pointer;
+  background: #f9f9f9;
+}
+.fixedModalBg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modalBox {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.marginTop10 {
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .orderContainer {
+    margin: 16px 1rem;
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+
+  .orderTitle {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .orderButton {
+    font-size: 16px;
+    padding: 12px;
+    letter-spacing: 1px;
+  }
+
+  .section {
+    overflow-x: auto;
+  }
+
+  .orderTable {
+    min-width: 560px;
+  }
+}

@@ -1,0 +1,67 @@
+# application.properties.example
+# 이 파일을 application.properties 로 복사한 뒤 실제 값으로 채우세요.
+# (application.properties 는 .gitignore 에 의해 커밋되지 않습니다)
+
+spring.application.name=final_project
+
+# --- MySQL ---
+spring.datasource.url=jdbc:mysql://localhost:3306/shopping_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+spring.datasource.username=root
+spring.datasource.password=your-db-password
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# --- JPA ---
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# --- 메일 (Gmail SMTP, .env 의 값이 주입됨) ---
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=${MAIL_USERNAME}
+spring.mail.password=${MAIL_PASSWORD}
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# --- OAuth2 (Google 소셜 로그인) ---
+spring.security.oauth2.client.registration.google.client-id=your-google-client-id
+spring.security.oauth2.client.registration.google.client-secret=your-google-client-secret
+spring.security.oauth2.client.registration.google.scope=profile,email
+
+# --- 프론트엔드 URL (.env 의 값이 주입됨) ---
+frontend.url.user=${FRONT_USER_URL:http://localhost:5173}
+frontend.url.admin=${FRONT_ADMIN_URL:http://localhost:5174}
+security.cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5174}
+security.csrf.cookie-secure=${CSRF_COOKIE_SECURE:false}
+security.client-ip.trusted-proxies=${TRUSTED_PROXY_CIDRS:}
+server.forward-headers-strategy=none
+
+# --- 세션 쿠키 ---
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.secure=${SESSION_COOKIE_SECURE:false}
+server.servlet.session.cookie.same-site=lax
+server.servlet.session.cookie.name=CLICK_SESSION
+server.servlet.session.timeout=${SESSION_TIMEOUT:30m}
+
+# --- 요청 제한 ---
+security.throttle.login.max-requests=${LOGIN_THROTTLE_MAX_REQUESTS:5}
+security.throttle.login.window=${LOGIN_THROTTLE_WINDOW:PT1M}
+security.throttle.email-request.max-requests=${EMAIL_THROTTLE_MAX_REQUESTS:3}
+security.throttle.email-request.window=${EMAIL_THROTTLE_WINDOW:PT10M}
+security.throttle.verification-attempt.max-requests=${VERIFICATION_THROTTLE_MAX_REQUESTS:10}
+security.throttle.verification-attempt.window=${VERIFICATION_THROTTLE_WINDOW:PT10M}
+
+# --- PortOne V2 (비어 있어도 앱은 시작되며 결제 호출 시 503 반환) ---
+portone.api-secret=${PORTONE_API_SECRET:}
+portone.webhook-secret=${PORTONE_WEBHOOK_SECRET:}
+portone.store-id=${PORTONE_STORE_ID:}
+portone.api-base-url=${PORTONE_API_BASE_URL:https://api.portone.io}
+portone.webhook-tolerance=${PORTONE_WEBHOOK_TOLERANCE:PT5M}
+
+# --- 파일 업로드 경로 ---
+file.upload-dir=uploads
+file.upload.max-size=${UPLOAD_MAX_FILE_SIZE:5MB}
+
+# --- 파일 크기 제한 ---
+spring.servlet.multipart.max-file-size=${UPLOAD_MAX_FILE_SIZE:5MB}
+spring.servlet.multipart.max-request-size=${UPLOAD_MAX_REQUEST_SIZE:25MB}

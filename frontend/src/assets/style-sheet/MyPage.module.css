@@ -1,0 +1,284 @@
+
+.profileContainer {
+  padding: 0 2rem;
+}
+
+.profileTitle {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+/* 토글 헤더 */
+.infoToggleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f0f0f0;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  margin-bottom: 1rem;
+  transition: 0.3s ease;
+}
+
+.infoToggleHeader:hover {
+  background: #e0e0e0;
+}
+
+.arrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.down {
+  transform: rotate(0deg);
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+/* 토글 내용 패널 */
+.infoPanel {
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+
+.open {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+.closed {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 내 정보 표시 영역 */
+.info {
+  padding: 1rem 1.5rem;
+  background-color: #fafafa;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.info p {
+  margin: 0.5rem 0;
+}
+
+/* 정보 수정 버튼 */
+.modifyButton {
+  background-color: #e7a3a3;
+  color: white;
+  padding: 5px 15px;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-right: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.modifyButton:hover {
+  background-color: #d97a7a;
+}
+
+/* 주소지 목록 */
+.addressList {
+  padding: 1rem;
+}
+
+.addressItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+.addressItem input {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+}
+
+.addressItem input[type="radio"]:checked {
+  background-color: #d97a7a;
+  border: 3px solid #f9f9f9;
+  box-shadow: 0 0 0 1px #d97a7a;
+}
+
+.addressItem svg {
+  cursor: pointer;
+  height: 20px;
+  width: 20px;
+  margin: 0 10px;
+}
+
+/* 설정 아이콘 및 제목 */
+.settingIcon {
+  cursor: pointer;
+  color: #666;
+  margin-left: 10px;
+  font-size: 1.5rem;
+}
+
+.settingTitle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* 로그인 정보 */
+.loginInfo {
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.loginInfo p {
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.loginInfo p:hover {
+  background-color: #e0e0e0;
+  border-radius: 5px;
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background-color: #fff;
+  padding: 30px 24px;
+  border-radius: 12px;
+  max-width: 360px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal .title {
+  font-size: 20px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.modal .addressInfo {
+  background-color: #f8f8f8;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.modal .addressText {
+  font-size: 14px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.modal .label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.modal .input {
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.modal .buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modal .saveBtn {
+  background-color: #3c82f6;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.modal .cancelBtn {
+  background-color: #e0e0e0;
+  color: #333;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.addressContainer {
+  display: flex;
+  gap: 8px;
+}
+
+.addressContainer .input {
+  width: 100%;
+  margin: 0;
+}
+
+.addressContainer .searchBtn {
+  white-space: nowrap;
+  background-color: #3c82f6;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.searchBtn:hover {
+  background-color: #2f6ee5;
+}
+
+.invisible {
+  display: none;
+}

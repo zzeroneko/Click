@@ -1,0 +1,108 @@
+.container {
+  padding: 0 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.meta {
+  margin: 0 0 1.5rem;
+  color: #555;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+.info {
+  flex: 1;
+}
+
+.itemName {
+  padding-bottom: 5px;
+  margin: 0;
+}
+
+.info p {
+  margin: 0.2rem 0;
+  color: #555;
+}
+
+.amount {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.shippingBox {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.shippingBox p {
+  margin: 0.25rem 0;
+}
+
+.empty {
+  text-align: center;
+  font-size: 18px;
+  padding: 60px 0;
+  color: #666;
+}
+
+.retryBtn {
+  display: block;
+  margin: 16px auto 0;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .item {
+    flex-direction: column;
+  }
+}

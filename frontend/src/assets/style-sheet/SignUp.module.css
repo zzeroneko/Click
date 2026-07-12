@@ -1,0 +1,268 @@
+.formContainer {
+  position: relative;
+  justify-self: center;
+  max-width: 400px;
+  width: calc(100% - 2rem);
+  padding: 1rem;
+  text-align: center;
+  place-items: center;
+  border: 0.1rem solid #ddd;
+  border-radius: 1rem;
+  background-color: #fafafa;
+  box-sizing: border-box;
+}
+
+.backButton {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.backButton:hover {
+  color: #d1907f;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 2vh;
+}
+
+.formBox {
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  width: 100%;
+  font-size: 1rem;
+  padding: 1rem;
+  margin-bottom: 2vh;
+  border: 0.1rem solid #ccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.input:read-only,
+.frontNo:read-only,
+.backNo:read-only {
+  background-color: #f5f5f5;
+  color: #999;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+.inputContainer {
+  display: flex;
+  position: relative;
+  margin-bottom: 2vh;
+}
+
+.inputContainer:first-of-type {
+  margin-bottom: 0;
+}
+
+.inputContainer input {
+  margin: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  flex: 1;
+  padding: 1rem;
+}
+
+.inputContainer button {
+  margin: 0;
+  border: 0.1rem solid #ccc;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  padding: 0 1rem;
+  font-size: 1rem;
+  color: #636363;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.inputContainer button:hover:enabled {
+  background-color: #f5f5f5;
+}
+
+.inputContainer button:disabled {
+  background-color: #e0e0e0;
+  cursor: not-allowed;
+}
+
+.inlineFields {
+  display: flex;
+  justify-content: center;
+  gap: 5%;
+  margin-bottom: 2vh;
+}
+
+.inlineFields .input {
+  width: 40%;
+  margin: 0;
+  height: fit-content;
+  border-radius: 10px;
+}
+
+.inlineFields .idNo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 55%;
+  padding: 0.8rem 0.5rem;
+  max-height: 52px;
+  border: 0.1rem solid #ccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.frontNo,
+.backNo {
+  font-size: 1rem;
+  text-align: center;
+  border: 0.1rem solid #ccc;
+  border-radius: 0.3rem;
+  box-sizing: border-box;
+  height: 3ch;
+}
+
+.frontNo {
+  width: 9ch;
+}
+
+.backNo {
+  width: 3ch;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  margin-bottom: 2vh;
+}
+
+.Group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 2vh;
+}
+
+.Group > * {
+  margin-bottom: 0px;
+}
+
+.Group > :first-child:not(*:only-child) input,
+.Group > :first-child:not(*:only-child) button {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.Group > :last-child:not(*:only-child) input,
+.Group > :last-child:not(*:only-child) button {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.agreeContainer {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.agreeContainer div {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.agreeCheckbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: rgb(2, 167, 2);
+  margin-right: 0.8rem;
+}
+
+.agreeLabel {
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.agreeContainer svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.submitButton {
+  font-size: 1rem;
+  width: 100%;
+  padding: 1rem;
+  background-color: #d1907f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.submitButton:hover {
+  background-color: #c4806e;
+}
+
+.message {
+  font-size: 14px;
+  margin-bottom: 2vh;
+}
+
+.info {
+  color: orange;
+}
+
+.success {
+  color: green;
+}
+
+.error {
+  color: red;
+}
+
+.hint {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+  color: #333;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.privacyText {
+  font-size: 0.8rem;
+  color: #555;
+  margin: 1.2rem 0.5rem;
+}

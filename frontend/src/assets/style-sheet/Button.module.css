@@ -1,0 +1,82 @@
+
+.module {
+  width: 80px;
+  padding: 5px;
+  margin: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgb(104, 104, 104);
+  background-color: #eeeded;
+  border: 1px rgba(104, 104, 104, 0.425) solid;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.choice {
+  font-weight: 550;
+  color: #fff;
+  background-color: #d69888;
+  border: 1px #d1907f solid;
+}
+
+.flexBox {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.btnGroup {
+  left: 168px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 2px;
+  z-index: 1000;
+}
+
+.btnGroup .btn {
+  border-radius: 0;
+  margin: 0;
+}
+
+.btnGroup .btn:first-child {
+  border-radius: 20px 0 0 20px;
+}
+
+.btnGroup .btn.expensive {
+  border-radius: 0 20px 20px 0;
+}
+
+@media (max-width: 500px) {
+  .btnGroup {
+    width: 80px;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    padding-left: 33px;
+  }
+
+  .btnGroup .btn:first-child {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .btnGroup .btn:last-child {
+    border-radius: 0 0 20px 20px;
+  }
+}
+
+.top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 0.8rem 1rem;
+  background-color: #d1907f;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}

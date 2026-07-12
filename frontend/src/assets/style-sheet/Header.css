@@ -1,0 +1,257 @@
+
+header {
+  --header-color: #fff;
+  --nav-background-color: rgba(30, 30, 30, 0.9);
+  --background-color: rgba(0, 0, 0, 0);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  /* 밝은 배경 위에서도 헤더가 보이도록 상단 그라데이션 */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.25) 60%,
+    rgba(0, 0, 0, 0)
+  );
+  transition: background 0.4s ease;
+}
+
+header.scrolled {
+  background: none;
+}
+
+.scrolled .header-container {
+  --background-color: rgb(255, 255, 255);
+  --header-color: #000;
+  --nav-background-color: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.header-container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--background-color);
+  color: var(--header-color);
+  transition: all 0.5s;
+  height: 64px;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.header-container .header-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.411);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-logo {
+  cursor: pointer;
+}
+
+.header-menu {
+  margin-left: 20px;
+  width: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-container .header-menu svg {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.header-menu svg:last-child {
+  margin-right: 10px;
+}
+
+.header-menu-icon {
+  margin: 0 auto 0 10px;
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+}
+
+.sub-menu {
+  list-style: none;
+  min-width: 150px;
+}
+
+.sub-menu li {
+  margin: 10px 20px;
+}
+
+@media (min-width: 1024px) {
+  .header-menu-icon {
+    display: none !important;
+  }
+
+  .menu-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .menu-list li:hover {
+    color: #d1907f;
+  }
+
+  .sub-menu li {
+    transition: color 0.2s;
+  }
+
+  .sub-menu li:hover {
+    color: #d1907f;
+  }
+
+  .dropdown {
+    padding: 17px 0;
+  }
+
+  .menu-list .sub-menu {
+    margin: 5px 0;
+    padding: 0;
+    background: var(--nav-background-color);
+    color: var(--header-color);
+    display: block;
+    position: absolute;
+    visibility: hidden;
+    top: 130%;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 3px;
+  }
+
+  .menu-list .dropdown:hover > ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .side-menu-list {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .menu-list {
+    display: none !important;
+  }
+
+  .side-menu-list .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .side-menu-list {
+    position: fixed;
+    top: 0;
+    left: -90px;
+    width: 400px;
+    height: 100%;
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    margin: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 1000;
+  }
+
+  .side-menu-list li {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .side-menu-list li:hover {
+    text-decoration: underline;
+  }
+
+  .dropdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .side-menu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .side-menu-list .sub-menu {
+    padding: 10px 0;
+    display: block;
+    position: absolute;
+    visibility: hidden;
+    top: 130%;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 4px;
+  }
+
+  .side-menu-list .drop-ul {
+    opacity: 1;
+    top: 100%;
+    position: static;
+    visibility: visible;
+  }
+
+  .active {
+    opacity: 1 !important;
+    left: 0;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 639px) {
+  .header-container .header-menu svg {
+    display: none;
+  }
+
+  .bi-person,
+  .bi-list,
+  .bi-cart {
+    display: block !important;
+    margin-right: 10px;
+  }
+
+  .header-menu {
+    margin-left: 5px;
+    gap: 5px;
+  }
+
+  .header-container .header-logo {
+    font-size: 30px;
+  }
+}
+@media (max-width: 440px) {
+  .side-menu-list {
+    width: 80%;
+  }
+}

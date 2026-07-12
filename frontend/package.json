@@ -1,0 +1,43 @@
+{
+  "name": "final-project",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@portone/browser-sdk": "^0.1.9",
+    "@react-oauth/google": "^0.12.2",
+    "axios": "^1.10.0",
+    "date-fns": "^4.1.0",
+    "jwt-decode": "^4.0.0",
+    "react": "^19.1.0",
+    "react-datepicker": "^8.4.0",
+    "react-daum-postcode": "^3.2.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0",
+    "react-oauth": "^0.0.1",
+    "react-router-dom": "^7.6.2",
+    "sweetalert2": "^11.22.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "jsdom": "^29.1.1",
+    "vite": "^6.3.5",
+    "vitest": "^4.1.10"
+  }
+}

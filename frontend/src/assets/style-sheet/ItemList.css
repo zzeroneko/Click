@@ -1,0 +1,97 @@
+
+.item-list {
+  margin: 0 auto;
+  max-width: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.item-card {
+  margin: 0 0 28px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  width: 25%;
+  min-width: 100px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-4px);
+}
+
+.item-card .image-container {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  aspect-ratio: 3 / 4;
+  min-width: 100px;
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+
+.item-card:hover .image-container {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.item-card .image-container svg {
+  margin: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  color: #d1907f;
+}
+
+.item-card:hover .image-container svg {
+  opacity: 1;
+}
+
+.item-list .item-card p {
+  box-sizing: border-box;
+  padding: 6px 2px 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.item-list .item-card p strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #213547;
+}
+
+.item-list .item-card p + p {
+  padding-top: 2px;
+  font-weight: 600;
+  color: #213547;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .item-card {
+    width: 33.333%;
+  }
+}
+
+@media (max-width: 700px) {
+  .item-card {
+    width: 50%;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 400px) {
+  .item-card {
+    width: 50%;
+    min-width: 80px;
+    padding: 0 3px;
+  }
+}

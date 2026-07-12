@@ -1,0 +1,120 @@
+.container {
+  padding: 2rem 0;
+  position: relative;
+  background-color: #f5f5f5;
+  min-height: 80vh;
+  min-width: 100%;
+  width: fit-content;
+}
+
+.top_container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: calc(8vh + 20px);
+  height: auto;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1rem;
+  z-index: 10;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 3.5rem;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchBox:focus-within {
+  border-color: #d1907f;
+  box-shadow: 0 0 0 3px rgba(209, 144, 127, 0.15);
+}
+
+.searchInput {
+  flex: 1;
+  height: 100%;
+  border: none;
+  padding: 0 1rem;
+  font-size: 1rem;
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.searchButton {
+  height: 100%;
+  width: 4.5rem;
+  border: none;
+  background-color: #333;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.searchButton:hover {
+  background-color: #d1907f;
+}
+
+.searchList {
+  margin: calc(8vh + 20px + 4.5rem) auto 2rem auto;
+  width: 80%;
+  min-height: 1000px;
+  background-color: white;
+  padding: 3rem;
+  box-sizing: border-box;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.suggestionList {
+  position: fixed;
+  top: calc(8vh + 4.5rem);
+  width: 50%;
+  background: white;
+  border: 1px solid #ccc;
+  z-index: 10;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.suggestionList li {
+  padding: 0.8rem;
+  cursor: pointer;
+}
+
+.suggestionList li:hover {
+  background-color: #f0f0f0;
+}
+
+@media (max-width: 640px) {
+  .searchBox {
+    width: 90%;
+  }
+
+  .suggestionList {
+    width: 90%;
+  }
+
+  .searchList {
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+    margin-right: 1rem;
+    padding: 1.5rem;
+  }
+}

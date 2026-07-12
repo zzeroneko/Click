@@ -1,0 +1,79 @@
+/* 스크롤바 커스터마이징 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1907f99;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: #f3e8e5;
+}
+
+/* 전역 설정 — 쇼핑몰은 라이트 모드 기본 */
+:root {
+  --brand: #d1907f;
+  --brand-dark: #c4806e;
+  --brand-soft: #f7e5df;
+  --ink: #213547;
+  --ink-dark: #333;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #213547;
+  background-color: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+::selection {
+  background: #f3d3c9;
+  color: #213547;
+}
+
+/* SweetAlert2 모바일 최적화 */
+.swal-mobile-popup {
+  font-size: 0.95rem !important;
+  padding: 1.5em !important;
+  width: auto !important;
+  max-width: min(32em, 90vw) !important;
+}
+
+.swal-confirm-btn {
+  font-size: 0.95rem !important;
+  padding: 0.5em 1.5em !important;
+  border-radius: 4px !important;
+}
+
+@media (max-width: 480px) {
+  .swal-mobile-popup {
+    font-size: 0.88rem !important;
+    padding: 1.2em !important;
+  }
+
+  .swal2-title {
+    font-size: 1.3em !important;
+  }
+
+  .swal2-confirm,
+  .swal2-cancel {
+    min-width: 80px !important;
+    padding: 0.6em 1.2em !important;
+  }
+}

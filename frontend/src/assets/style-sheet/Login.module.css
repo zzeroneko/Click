@@ -1,0 +1,169 @@
+:root {
+  --font-family: "양진체", sans-serif;
+  --color-brand: #d1907f;
+  --color-dark: #333;
+  --focus-outline: 2px solid #c47060;
+}
+
+.container {
+  position: relative;
+  max-width: 340px;
+  width: calc(100% - 2rem);
+  justify-self: center;
+  padding: 2.5rem 2rem;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  background-color: #fdfbfa;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.backButton {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.backButton:hover {
+  color: var(--color-brand);
+}
+
+.title {
+  text-align: center;
+  margin: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.formInput {
+  width: 100%;
+  height: 6vh;
+  padding: 1vh;
+  margin-bottom: 2vh;
+  box-sizing: border-box;
+  border: 0.1rem solid #ccc;
+  font-size: 2.5vh;
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+.loginButton,
+.signupButton {
+  height: 6vh;
+  width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  font-size: 2vh;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.loginButton:hover,
+.signupButton:hover {
+  filter: brightness(1.15);
+}
+
+.loginButton {
+  background-color: var(--color-dark);
+  margin-bottom: 1vh;
+}
+
+.loginButton:focus {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.signupButton {
+  background-color: var(--color-brand);
+}
+
+.signupButton:focus {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.hr {
+  margin: 1vh 0;
+}
+
+.socialLoginText {
+  font-size: 1.5vh;
+  text-align: center;
+  margin: 0;
+  margin-bottom: 0.5vh;
+}
+
+.socialLoginContainer {
+  user-select: none;
+  -webkit-user-select: none;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.socialLoginButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  border: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 0.25px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  transition: filter 0.2s ease;
+}
+
+.socialLoginButton:hover {
+  filter: brightness(0.96);
+}
+
+.socialLoginText {
+  font-weight: 500;
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.socialLoginIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.kakao {
+  background-color: #fee500;
+  color: #000;
+}
+
+.naver {
+  background-color: #03c75a;
+  color: #fff;
+}
+
+.google {
+  border: thin solid #888;
+  background-color: white;
+  color: #444;
+}

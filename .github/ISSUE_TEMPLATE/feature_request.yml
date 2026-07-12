@@ -1,0 +1,38 @@
+name: 기능 제안
+description: 새 기능이나 개선 사항을 제안합니다.
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 제안 배경
+      description: 어떤 불편이나 필요 때문에 제안하는지 적어주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 제안 내용
+      description: 원하는 동작을 구체적으로 적어주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: completion
+    attributes:
+      label: 완료 조건
+      description: 기능이 완료됐다고 판단할 수 있는 기준을 적어주세요.
+      placeholder: |
+        - 사용자가 주문 내역을 조회할 수 있다.
+        - 주문 상태별로 목록을 필터링할 수 있다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 참고 내용
+      description: 참고 링크나 화면 예시가 있다면 첨부해주세요.

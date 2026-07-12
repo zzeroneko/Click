@@ -1,0 +1,82 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-freemarker'
+    implementation 'io.github.cdimascio:dotenv-java:3.0.0'
+
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    implementation 'com.google.code.gson:gson:2.13.1'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+//def frontendUserDir = "$projectDir/frontend-user"
+//def frontendAdminDir = "$projectDir/frontend-admin"
+//
+//// 사용자용 프론트 (npm run dev)
+//task startFrontendUser(type: Exec) {
+//    workingDir frontendUserDir
+//    group = 'frontend'
+//    if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+//        commandLine 'cmd', '/c', 'start', 'npm', 'run', 'dev'
+//    } else {
+//        commandLine 'npm', 'run', 'dev'
+//    }
+//}
+//
+//// 관리자용 프론트 (npm start)
+//task startFrontendAdmin(type: Exec) {
+//    workingDir frontendAdminDir
+//    group = 'frontend'
+//    if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+//        commandLine 'cmd', '/c', 'start', 'npm', 'start'
+//    } else {
+//        commandLine 'npm', 'start'
+//    }
+//}
+//
+//// Spring Boot 실행 전에 프론트 서버들 실행
+//bootRun {
+//    dependsOn startFrontendUser, startFrontendAdmin
+//}

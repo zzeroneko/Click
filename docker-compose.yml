@@ -1,0 +1,70 @@
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: shopping_db
+      MYSQL_ROOT_PASSWORD: shopping
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pshopping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      click-internal:
+        ipv4_address: 172.30.0.30
+
+  backend:
+    build: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/shopping_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: shopping
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      # 메일/구글 로그인은 실제 키를 넣기 전까지 동작하지 않음 (앱 실행에는 지장 없음)
+      SPRING_MAIL_USERNAME: demo@example.com
+      SPRING_MAIL_PASSWORD: demo
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID: demo-client-id
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET: demo-client-secret
+      FRONTEND_URL_USER: http://localhost:5173
+      FRONTEND_URL_ADMIN: http://localhost:5174
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      FILE_UPLOAD_DIR: uploads
+      SECURITY_CLIENT_IP_TRUSTED_PROXIES: 172.30.0.10/32
+      SERVER_FORWARD_HEADERS_STRATEGY: none
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      click-internal:
+        ipv4_address: 172.30.0.20
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_PORTONE_STORE_ID: ${VITE_PORTONE_STORE_ID:-}
+        VITE_PORTONE_CHANNEL_KEY: ${VITE_PORTONE_CHANNEL_KEY:-}
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      click-internal:
+        ipv4_address: 172.30.0.10
+
+volumes:
+  mysql-data:
+  uploads:
+
+networks:
+  click-internal:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
